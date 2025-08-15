@@ -62,29 +62,39 @@ def start(driver: WebDriver):
             else:
                 print(f"第{current}题为不支持题型！")
 
-        time.sleep(0.5)
+        time.sleep(1)
         try:
             driver.find_element(By.CSS_SELECTOR, "#divNext").click()
-            time.sleep(0.5)
+            time.sleep(1)
         except Exception:
             driver.find_element(By.XPATH, '//*[@id="ctlNext"]').click()
     submit(driver)
 
 
 def submit(driver: WebDriver):
-    # 处理弹窗
-    driver.find_element(By.XPATH, '//*[@id="layui-layer1"]/div[3]/a').click()
     time.sleep(1)
-    # 智能检测
-    driver.find_element(By.XPATH, '//*[@id="SM_BTN_1"]').click()
-    time.sleep(1)
-    # 滑块验证
-    slider = driver.find_element(By.XPATH, '//*[@id="nc_1__scale_text"]/span')
-    if slider.text.startswith("请按住滑块"):
-        btn = driver.find_element(By.XPATH, '//*[@id="nc_1_n1z"]')
-        ActionChains(driver).drag_and_drop_by_offset(
-            btn, slider.size["width"], 0
-        ).perform()
+    try:
+        # 处理弹窗
+        driver.find_element(By.XPATH, '//*[@id="layui-layer1"]/div[3]/a').click()
+        time.sleep(1)
+    except Exception:
+        pass
+    try:
+        # 智能检测
+        driver.find_element(By.XPATH, '//*[@id="SM_BTN_1"]').click()
+        time.sleep(1)
+    except Exception:
+        pass
+    try:
+        # 滑块验证
+        slider = driver.find_element(By.XPATH, '//*[@id="nc_1__scale_text"]/span')
+        if slider.text.startswith("请按住滑块"):
+            btn = driver.find_element(By.XPATH, '//*[@id="nc_1_n1z"]')
+            ActionChains(driver).drag_and_drop_by_offset(
+                btn, slider.size["width"], 0
+            ).perform()
+    except Exception:
+        pass
 
 
 def run(windowX: int, windowY: int):
@@ -97,6 +107,9 @@ def run(windowX: int, windowY: int):
     option.add_experimental_option(
         "excludeSwitches", ["enable-automation", "enable-logging"]
     )
+    # 设置问卷提交的地区
+    
+
 
     # 创建线程内共享的 ChromeDriver 实例
     driver = webdriver.Chrome(options=option)
@@ -116,8 +129,8 @@ def run(windowX: int, windowY: int):
         try:
             driver.get(config.url)
             initial_url = driver.current_url
-            start(driver)
             time.sleep(1)
+            start(driver)
 
             if driver.current_url != initial_url:
                 cur_num += 1

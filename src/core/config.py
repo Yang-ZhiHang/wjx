@@ -4,8 +4,8 @@ from utils.parse import parse_yaml
 from constants import WORK_DIR
 
 
-def validate(ip):
-    pattern = r"^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?):(\d{1,5})$"
+def validate(ip: str) -> bool:
+    pattern = r"^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)"
     return re.match(pattern, ip) is not None
 
 
