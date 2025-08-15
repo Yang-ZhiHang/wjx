@@ -1,12 +1,16 @@
 # 问卷配置
 url: "https://www.wjx.cn/vm/rbLk0Uw.aspx#"
 
-target_num: 3          # 目标份数
+target_copies: 10       # 目标份数
 fail_threshold: 2      # 失败阈值
-num_threads: 2         # 线程数量
+num_threads: 4         # 线程数量
 use_ip: false          # 是否使用代理IP
 
 # 题型概率配置
+# <题号>: <概率>
+# 示例:
+# "1": [1, 0] 第一题选项一的概率是 1/(1+0)，选项二的概率是 0/(1+0)
+# "9": [100, 30, 23] 第九题选项一的概率是 100/(100+30+23)，选项二的概率是 30/(100+30+23)，选项三的概率是 23/(100+30+23)
 single_probability:
   "1": [1, 0]
   "2": -1
