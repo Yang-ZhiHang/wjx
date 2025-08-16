@@ -1,12 +1,6 @@
 import os
-import re
 from utils.parse import parse_yaml
 from constants import WORK_DIR
-
-
-def validate(ip: str) -> bool:
-    pattern = r"^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)"
-    return re.match(pattern, ip) is not None
 
 
 class Config:
@@ -19,6 +13,7 @@ class Config:
         self.fail_threshold = self.config.get("fail_threshold", 2)
         self.num_threads = self.config.get("num_threads", 4)
         self.use_ip = self.config.get("use_ip", False)
+        self.zanip_api = self.config.get("zanip_api", "")
 
         # 加载概率参数
         self.single_prob = list(self.config.get("single_probability", {}).values())

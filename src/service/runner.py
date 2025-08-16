@@ -1,7 +1,6 @@
 import time
 import random
 import traceback
-import logging
 from selenium import webdriver
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.common.action_chains import ActionChains
@@ -17,7 +16,7 @@ from core.questions import (
     reorder,
     scale,
 )
-from core.ip_address import zanip
+from core.ip_address import zanip, validate_ip
 import threading
 
 cur_num = 0
@@ -72,7 +71,6 @@ def start(driver: WebDriver):
 
 
 def submit(driver: WebDriver):
-    time.sleep(1)
     try:
         # 处理弹窗
         driver.find_element(By.XPATH, '//*[@id="layui-layer1"]/div[3]/a').click()
@@ -107,9 +105,14 @@ def run(windowX: int, windowY: int):
     option.add_experimental_option(
         "excludeSwitches", ["enable-automation", "enable-logging"]
     )
-    # 设置问卷提交的地区
-    
 
+    if config.use_ip:
+        if validate_ip(zanip()):
+            print("IP设置成功, 将使用代理ip填写")
+            option.add_argument(f"--proxy-server={zanip()}")
+        else:
+            print("IP设置失败, 将使用本机ip填写")
+            config.use_ip = False
 
     # 创建线程内共享的 ChromeDriver 实例
     driver = webdriver.Chrome(options=option)
@@ -123,9 +126,6 @@ def run(windowX: int, windowY: int):
     )
 
     while cur_num < config.target_copies:
-        if config.use_ip:
-            option.add_argument(f"--proxy-server={zanip()}")
-
         try:
             driver.get(config.url)
             initial_url = driver.current_url
@@ -143,6 +143,6 @@ def run(windowX: int, windowY: int):
                 cur_fail += 1
             print(f"已失败{cur_fail}次,超过{config.fail_threshold}次将停止")
             if cur_fail >= config.fail_threshold:
-                logging.critical("失败次数过多，程序将停止")
+                print("失败次数过多，程序将停止")
                 break
     driver.quit()
