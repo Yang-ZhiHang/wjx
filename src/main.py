@@ -1,6 +1,6 @@
 from threading import Thread
 from service.runner import run
-from core.config import config
+from config import config
 
 if __name__ == "__main__":
 

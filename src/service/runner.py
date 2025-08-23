@@ -5,7 +5,7 @@ from selenium import webdriver
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
-from core.config import config
+from config import config
 from core.questions import (
     detect,
     gap_filling,

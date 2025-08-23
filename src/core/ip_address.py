@@ -1,7 +1,5 @@
-import time
 import re
 import requests
-from .config import config
 
 
 def validate_ip(ip: str) -> bool:
@@ -12,14 +10,7 @@ def validate_ip(ip: str) -> bool:
 
 # 品赞IP代理获取（有免费额度够用）
 def zanip() -> str:
+    from config import config
     res = requests.get(config.zanip_api)
-    print(res.json())
-    ip = res.json()["data"]["list"][0]["ip"]
-    port = res.json()["data"]["list"][0]["port"]
-    return f"{ip}:{port}"
-
-
-if __name__ == "__main__":
-    # print(zanip())
-    # print(validate(zanip()))
-    print(round(time.time() * 1000, 0) < 1755309284466)
+    result = res.content.decode('utf-8')
+    return result
