@@ -14,6 +14,7 @@ class Config:
         self.num_threads = self.config.get("num_threads", 4)
         self.use_ip = self.config.get("use_ip", False)
         self.zanip_api = self.config.get("zanip_api", "")
+        self.ai_completion = self.config.get("ai_completion", False)
 
         # 加载概率参数
         self.single_prob = list(self.config.get("single_probability", {}).values())
